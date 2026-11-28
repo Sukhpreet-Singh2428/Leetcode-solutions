@@ -1,37 +1,38 @@
 class Solution {
     public List<List<Integer>> threeSum(int[] nums) {
-        Set<List<Integer>> ans = new HashSet<>();
-
         int n = nums.length;
 
-        for(int i=0; i<n; i++){
-            
-            int sum = -nums[i];
-            HashMap<Integer, Integer> mp = new HashMap<>();
-            for(int j=i+1; j<n; j++){
-                mp.put(nums[j], j);
-            }
+        List<List<Integer>> ans = new ArrayList<>();
+        Arrays.sort(nums);
 
-            for(int j=i+1; j<n; j++){
-                int rem = sum - nums[j];
-                if(mp.containsKey(rem)){
-                    int idx = mp.get(rem);
-                    if(i!=j && i!=idx && j!=idx){
-                        List<Integer> ls = new ArrayList<>();
-                        ls.add(nums[i]);
-                        ls.add(nums[j]);
-                        ls.add(nums[idx]);
-                        Collections.sort(ls);
-                        ans.add(ls);
-                    }
+        for(int i=0; i<n; i++){
+            if(i>0 && nums[i]==nums[i-1]) continue;
+            int j = i+1;
+            int k = n-1;
+
+            while(j<k){
+                int sum = nums[i] + nums[j] + nums[k];
+                if(sum < 0){
+                    j++;
+                }
+                else if(sum > 0){
+                    k--;
+                }
+                else{
+                    List<Integer> ls = new ArrayList<>();
+                    ls.add(nums[i]);
+                    ls.add(nums[j]);
+                    ls.add(nums[k]);
+                    ans.add(ls);
+                    j++;
+                    k--;
+
+                    while(j<k && nums[j]==nums[j-1]) j++;
+                    while(j<k && nums[k]==nums[k+1]) k--;
                 }
             }
         }
 
-        List<List<Integer>> res = new ArrayList<>();
-        for(List<Integer> ls : ans){
-            res.add(ls);
-        }
-        return res;
+        return ans;
     }
 }
